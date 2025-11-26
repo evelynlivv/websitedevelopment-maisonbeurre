@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Maison Beurre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="maison.css/style.css">
+</head>
+<body class="dark-body">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogue.html">Collections</a></li>
+            <li><a href="checkout.html" class="active-link">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <!-- Checkout Layout -->
+    <section class="checkout-section">
+        <h1>Checkout</h1>
+        <div class="checkout-container">
+            
+            <!-- Left Column: Forms -->
+            <div class="checkout-form">
+                
+                <!-- 1. Contact Information -->
+                <div class="checkout-box">
+                    <h3>Contact Information</h3>
+                    <div class="row">
+                        <div class="col"><input type="text" placeholder="Your Name" class="input-dark"></div>
+                        <div class="col"><input type="email" placeholder="name@email.com" class="input-dark"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><input type="text" placeholder="+62 8XXX" class="input-dark"></div>
+                        <div class="col"><input type="text" placeholder="Maison10 (Optional)" class="input-dark"></div>
+                    </div>
+                </div>
+
+                <!-- 2. Fulfillment Method -->
+                <div class="checkout-box">
+                    <h3>Fulfillment Method</h3>
+                    <div class="toggle-buttons" id="fulfill-toggles">
+                        <button class="toggle-btn active" onclick="setFulfillment('delivery', this)">Delivery</button>
+                        <button class="toggle-btn" onclick="setFulfillment('pickup', this)">Pick-up (Walk-in)</button>
+                        <button class="toggle-btn" onclick="setFulfillment('preorder', this)">Pre-Order</button>
+                    </div>
+
+                    <!-- Dynamic Content -->
+                    <div id="fulfillment-content" class="dynamic-content">
+                        <!-- Default Delivery Form -->
+                        <div class="row"><input type="text" placeholder="Street, Building, Number" class="input-dark full-width"></div>
+                        <div class="row">
+                            <div class="col"><input type="text" placeholder="State / Province" class="input-dark"></div>
+                            <div class="col"><input type="text" placeholder="Postal Code" class="input-dark"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Payment Method -->
+                <div class="checkout-box">
+                    <h3>Payment Method</h3>
+                    <div class="toggle-buttons" id="payment-toggles">
+                        <!-- Card Option Removed -->
+                        <button class="toggle-btn active" onclick="setPayment('wallet', this)">E-Wallet</button>
+                        <button class="toggle-btn" onclick="setPayment('bank', this)">Bank Transfer</button>
+                    </div>
+                    
+                    <div id="payment-content" class="dynamic-content"> <!-- Content injected by JS -->
+                    </div>
+                </div>
+
+                <!-- 4. Order Notes -->
+                <div class="checkout-box">
+                    <h3>Order Notes (Optional)</h3>
+                    <textarea placeholder="e.g. No nuts, add cake message, etc." class="input-dark full-width" rows="3"></textarea>
+                </div>
+
+                <!-- Place Order Button -->
+                <button class="btn-primary full-width place-order-btn">Place Order</button>
+                <small class="terms-text">By proceeding, you agree to our Terms & Conditions.</small>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div id="order-items-container"></div>
+                <hr style="border-color: #333; margin: 20px 0;">
+                <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">RM 0.00</span></div>
+                <div class="summary-row"><span>Shipping/Handling</span><span>RM 5.00</span></div>
+                <div class="summary-row total"><span>Total</span><span id="sum-total">RM 5.00</span></div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="maison.js/javascript.js"></script>
+</body>
+</html>

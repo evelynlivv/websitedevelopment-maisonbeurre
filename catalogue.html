@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - Maison Beurre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="maison.css/style.css">
+</head>
+<body class="dark-body">
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html" style="text-decoration:none; color:inherit;">
+                <span>M A I S O N</span><br>
+                <span class="sub-logo">B E U R R E</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogue.html" class="active-link">Collections</a></li>
+            <li><a href="checkout.html">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <!-- FR005: Catalogue Layout (Slide 6) -->
+    <section class="catalogue-section">
+        <h1 class="page-title">Products</h1>
+        <div class="subtitle-text">MENU CATALOGUE - OUR PREMIUM BREADS, PASTRIES & CAKES</div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('bread')">Breads</button>
+            <button class="filter-btn" onclick="filterProducts('pastry')">Pastries</button>
+            <button class="filter-btn" onclick="filterProducts('cake')">Cakes</button>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+            <!-- Products injected via JS -->
+        </div>
+    </section>
+
+    <script src="maison.js/javascript.js"></script>
+</body>
+</html>

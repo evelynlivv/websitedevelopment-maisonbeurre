@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Beurre - Artisan Bakery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="maison.css/style.css">
+</head>
+<body>
+
+    <!-- BAGIAN 1: LOGIN FORM (Muncul Pertama) -->
+    <section id="login-section">
+        <div class="login-container">
+            <h1>Maison Beurre</h1>
+            <p>Welcome to the circle of artisans.</p>
+            <form id="register-form" onsubmit="event.preventDefault(); validateLogin();">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Enter your name" required>
+                    <small class="error-msg" id="err-name">Name is required</small>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email" required>
+                    <small class="error-msg" id="err-email">Valid email is required</small>
+                </div>
+                <!-- Password Field (Optional based on previous context) -->
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Enter your password" required>
+                    <small class="error-msg" id="err-password">Password is required</small>
+                </div>
+                <button type="button" class="btn-primary" onclick="validateLogin()">Enter Site</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- BAGIAN 2: MAIN CONTENT (Hidden until login) -->
+    <div id="main-content" style="display: none;">
+        
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/maisonlogo.png" alt="Maison Beurre Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active-link">Home</a></li>
+                <li><a href="catalogue.html">Collections</a></li>
+                <li><a href="checkout.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+
+        <!-- FR002: Home Hero -->
+        <header class="hero-section">
+            <div class="hero-text">
+                <h1>THE WEST <br> FRENCH ARTISAN</h1>
+                <p>Life's too short for mediocre desserts. We're here for that unspoken flex — the kind that starts with a flawless crust and ends with a silent nod of respect.</p>
+            </div>
+            <div class="hero-image">
+                <img src="assets/homepage.png" alt="Artisan Bread Hero">
+            </div>
+        </header>
+
+        <!-- FR003: Animated Bestseller Section -->
+        <section class="animated-bestseller">
+            <!-- Slide 1: Baguette -->
+            <div class="slide active" style="background-color: #1A0404;">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h2>French <br> Baguette</h2>
+                        <span class="subtitle">Traditional Style</span>
+                        <p>Experience the timeless art of French bread-making. Each piece is hand-crafted using wild yeast starter.</p>
+                        <div class="meta">Weight: 400G</div>
+                        <div class="price-action">
+                            <span class="price">RM 9.00</span>
+                            <button class="btn-order" onclick="directOrder('French Baguette', 8.50, 'bread1.png')">Order Now</button>
+                        </div>
+                    </div>
+                    <div class="slide-img">
+                        <img src="assets/bread1.png" alt="Baguette">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Sourdough -->
+            <div class="slide" style="background-color: #000B26;">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h2>Artisan <br> Sourdough</h2>
+                        <span class="subtitle">Classic Round</span>
+                        <p>A classic round loaf with a thick, crunchy crust and a soft, airy interior. Perfect for any meal.</p>
+                        <div class="meta">Weight: 800G</div>
+                        <div class="price-action">
+                            <span class="price">RM 11.00</span>
+                            <button class="btn-order" onclick="directOrder('Artisan Sourdough', 12.00, 'bread.png')">Order Now</button>
+                        </div>
+                    </div>
+                    <div class="slide-img">
+                        <img src="assets/bread2.png" alt="Sourdough">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Rustic Loaf -->
+            <div class="slide" style="background-color: #C9B89A; color: #1a1a1a;">
+                <div class="slide-content">
+                    <div class="slide-text" style="color: #1a1a1a;">
+                        <h2>Rustic <br> Loaf</h2>
+                        <span class="subtitle">Premium Grain</span>
+                        <p>Layers of earthy goodness, crusty on the outside and soft on the inside. A breakfast staple.</p>
+                        <div class="meta" style="border-color: #1a1a1a;">Weight: 600G</div>
+                        <div class="price-action">
+                            <span class="price">RM 10.50</span>
+                            <button class="btn-order dark-btn" onclick="directOrder('Rustic Loaf', 9.50, 'bread3.png')">Order Now</button>
+                        </div>
+                    </div>
+                    <div class="slide-img">
+                        <img src="assets/bread3.png" alt="Rustic Loaf">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <span class="dot active" onclick="setSlide(0)"></span>
+                <span class="dot" onclick="setSlide(1)"></span>
+                <span class="dot" onclick="setSlide(2)"></span>
+            </div>
+        </section>
+
+        <!-- FR004: 3D Bestseller Carousel -->
+        <section class="carousel-section">
+            <div class="carousel-header">
+                <h2>OUR BESTSELLERS</h2>
+                <span class="header-sub">PREMIUM ARTISAN PASTRY & BREAD</span>
+            </div>
+
+            <div class="carousel-3d-container">
+                <div class="carousel-3d-inner" id="carousel-3d-track">
+                    <div class="c-item" onclick="directOrder('Pain au Chocolat', 14.00, 'pain-au-chocolat.jpg')">
+                        <img src="assets/painchocolate.jpg" alt="Pain Au Chocolat">
+                        <div class="c-label">Pain au Chocolat</div>
+                    </div>
+                    <div class="c-item" onclick="directOrder('Chocolate Layer', 58.00, 'chocolate-layer.jpg')">
+                        <img src="assets/chococake.jfif" alt="Cake">
+                        <div class="c-label">Chocolate Layer Cake</div>
+                    </div>
+                    <div class="c-item" onclick="directOrder('Butter Croissant', 4.50, 'butter-croissant.jpg')">
+                        <img src="assets/buttercroissant.jpg" alt="Croissant">
+                        <div class="c-label">Butter Croissant</div>
+                    </div>
+                    <div class="c-item" onclick="directOrder('Parisian Baguette', 9.00, 'bread1.png')">
+                        <img src="assets/parisianbaquette.jpg" alt="Baguette">
+                        <div class="c-label">Parisian Baguette</div>
+                    </div>
+                    <div class="c-item" onclick="directOrder('Sourdough Country', 12.00, 'bread.png')">
+                        <img src="assets/sourdough.jpg" alt="Sourdough">
+                        <div class="c-label">Sourdough Country</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-controls-container">
+                <button class="arrow-btn" onclick="moveCarousel(-1)">&#8592;</button>
+                <div class="carousel-dots">
+                    <span class="c-dot" onclick="jumpCarousel(0)"></span>
+                    <span class="c-dot" onclick="jumpCarousel(1)"></span>
+                    <span class="c-dot active" onclick="jumpCarousel(2)"></span>
+                    <span class="c-dot" onclick="jumpCarousel(3)"></span>
+                    <span class="c-dot" onclick="jumpCarousel(4)"></span>
+                </div>
+                <button class="arrow-btn" onclick="moveCarousel(1)">&#8594;</button>
+            </div>
+
+            <div class="carousel-btn-container">
+                <a href="catalogue.html" class="btn-view-more">View More</a>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-col about-col">
+                    <h3>The Art of Baking</h3>
+                    <p>Maison Beurre is an online artisan bakery dedicated to the timeless craft of French boulangerie. We believe in slow fermentation, premium ingredients, and the magic of a flawless crust.</p>
+                </div>
+                <div class="footer-col links-col">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="catalogue.html">Collections</a></li>
+                        <li><a href="checkout.html">My Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact-col">
+                    <h3>Connect</h3>
+                    <p class="contact-item">hello@maisonbeurre.com</p>
+                    <p class="contact-item">+62 812 9999 8888</p>
+                    <div class="social-links">
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+                <div class="footer-col logo-col">
+                    <img src="assets/maisonlogo.png" alt="Maison Beurre Footer Logo">
+                    <span class="footer-tagline">Est. 2025 • Jakarta</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Maison Beurre. All rights reserved.</p>
+            </div>
+        </footer>
+
+    </div> <!-- End of Main Content -->
+    
+    <script src="maison.js/javascript.js"></script>
+</body>
+</html> 
